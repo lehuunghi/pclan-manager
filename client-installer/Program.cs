@@ -22,8 +22,8 @@ using System.Windows.Forms;
 [assembly: AssemblyDescription("TN20 - Trình cài client quản lý máy tính trong mạng LAN")]
 [assembly: AssemblyCompany("Công ty TNHH TN20")]
 [assembly: AssemblyProduct("Room TN20")]
-[assembly: AssemblyVersion("1.4.12.0")]
-[assembly: AssemblyFileVersion("1.4.12.0")]
+[assembly: AssemblyVersion("1.4.13.0")]
+[assembly: AssemblyFileVersion("1.4.13.0")]
 [assembly: TargetFramework(".NETFramework,Version=v4.7.2", FrameworkDisplayName = ".NET Framework 4.7.2")]
 
 namespace LanPower.ClientSetup
@@ -220,7 +220,7 @@ namespace LanPower.ClientSetup
         internal static SetupUpdate CheckSetupUpdate()
         {
             VerifyPayload(false);
-            string envelope = Encoding.UTF8.GetString(DownloadBytes("https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/updates/stable.json", 262144));
+            string envelope = Encoding.UTF8.GetString(DownloadBytes("https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/updates/stable.json", 262144));
             using (Runspace runspace = OpenCore())
             {
                 Token[] tokens;
@@ -232,9 +232,9 @@ namespace LanPower.ClientSetup
                 foreach (Ast node in ast.FindAll(delegate(Ast candidate)
                 {
                     FunctionDefinitionAst function = candidate as FunctionDefinitionAst;
-                    return function != null && (function.Name == "Read-RoomTN20Manifest" || function.Name == "Test-RoomTN20DownloadUrl");
+                    return function != null && (function.Name == "Read-RoomTN20Manifest" || function.Name == "Test-RoomTN20DownloadUrl" || function.Name == "Resolve-RoomTN20SignedArtifactUrl");
                 }, true)) { functions.AppendLine(node.Extent.Text); count++; }
-                if (count != 2) throw new InvalidOperationException("Embedded update verifier functions are missing.");
+                if (count != 3) throw new InvalidOperationException("Embedded update verifier functions are missing.");
                 using (PowerShell powershell = PowerShell.Create())
                 {
                     powershell.Runspace = runspace;

@@ -462,7 +462,7 @@ function Resolve-LanPowerRuntimePayload {
         else {
             $Source = $extractedFile
             [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-            $request = [Net.HttpWebRequest]::Create('https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/release/' + $fileName)
+            $request = [Net.HttpWebRequest]::Create('https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/release/' + $fileName)
             $request.AllowAutoRedirect = $false
             $request.Timeout = 60000
             $request.ReadWriteTimeout = 60000
@@ -601,7 +601,7 @@ function Test-LanPowerHandshakeSignature {
 
 function Wait-LanPowerInstalledAgent {
     param([string]$InstallPath, [string]$RoomKey, [int]$Port = 17840,
-        [string]$ExpectedVersion = '1.4.12', [int]$ExpectedVersionCode = 26,
+        [string]$ExpectedVersion = '1.4.13', [int]$ExpectedVersionCode = 27,
         [switch]$RequireMedia,
         [ValidateRange(1, 60)][int]$TimeoutSeconds = 20, [string]$ManagementKey)
     if ($RoomKey) { $ManagementKey = ConvertTo-LanPowerManagementKey $RoomKey }
@@ -779,8 +779,8 @@ function Invoke-LanPowerInstall {
         runtimeDataRoot = $mediaDataRoot
         runtimeSetupMessage = $mediaSetupMessage
         runtimePort = 17842
-        version = '1.4.12'
-        versionCode = 26
+        version = '1.4.13'
+        versionCode = 27
         installedAt = [DateTime]::UtcNow.ToString('o')
     } | ConvertTo-Json
     Set-LanPowerAtomicFile $configPath ([Text.Encoding]::ASCII.GetBytes($newConfig))

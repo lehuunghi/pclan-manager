@@ -21,7 +21,7 @@ public final class SignedManifestTest {
     private static JSONObject document(int code) throws Exception {
         return new JSONObject().put("schemaVersion", 1).put("channel", "stable").put("publishedUtc", "2026-11-06T00:00:00Z")
                 .put("android", new JSONObject().put("version", "1.2.0").put("versionCode", code)
-                        .put("url", "https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/0123456789012345678901234567890123456789/release/RoomTN20.apk")
+                        .put("url", "https://raw.githubusercontent.com/lehuunghi/pclan-manager/0123456789012345678901234567890123456789/release/RoomTN20.apk")
                         .put("sha256", "a".repeat(64)).put("packageName", SignedManifest.PACKAGE).put("signerSha256", SignedManifest.SIGNER))
                 .put("releaseNotes", "Test release");
     }
@@ -59,11 +59,22 @@ public final class SignedManifestTest {
     }
     @Test public void urlPolicyRejectsWrongHostRepoSchemeCredentialsEncodedPathsAndTraversal() throws Exception {
         SignedManifest.validateUrl(SignedManifest.MANIFEST_URL);
-        for (String bad : new String[]{"http://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/a.apk", "https://evil.example/namnamthainguyen-ops/apklan/a.apk", "https://raw.githubusercontent.com/other/apklan/a.apk", "https://raw.githubusercontent.com/namnamthainguyen-ops/apklan-evil/a.apk", "https://user@raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/a.apk", "https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/../other/a.apk", "https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/%2e%2e/a.apk", SignedManifest.MANIFEST_URL + "?next=evil", SignedManifest.MANIFEST_URL + "#x", "https://raw.githubusercontent.com:443/namnamthainguyen-ops/apklan/main/a.apk"}) {
+        for (String bad : new String[]{"http://raw.githubusercontent.com/lehuunghi/pclan-manager/main/a.apk", "https://evil.example/lehuunghi/pclan-manager/a.apk", "https://raw.githubusercontent.com/other/apklan/a.apk", "https://raw.githubusercontent.com/lehuunghi/pclan-manager-evil/a.apk", "https://user@raw.githubusercontent.com/lehuunghi/pclan-manager/main/a.apk", "https://raw.githubusercontent.com/lehuunghi/pclan-manager/../other/a.apk", "https://raw.githubusercontent.com/lehuunghi/pclan-manager/%2e%2e/a.apk", SignedManifest.MANIFEST_URL + "?next=evil", SignedManifest.MANIFEST_URL + "#x", "https://raw.githubusercontent.com:443/lehuunghi/pclan-manager/main/a.apk"}) {
             assertThrows(bad, Exception.class, () -> SignedManifest.validateUrl(bad));
         }
         JSONObject bad = document(5); bad.getJSONObject("android").put("url", "https://evil.example/a.apk");
         assertThrows(Exception.class, () -> SignedManifest.verify(envelope(bad), keys.getPublic(), 4, 4));
+    }
+    @Test public void resolvesOnlyImmutableSignedLegacyArtifactsToTheNewRepository() throws Exception {
+        JSONObject legacy = document(5);
+        JSONObject android = legacy.getJSONObject("android");
+        String destination = android.getString("url");
+        String original = destination.replace("/lehuunghi/pclan-manager/", "/namnamthainguyen-ops/apklan/");
+        android.put("url", original);
+        assertThrows(Exception.class, () -> SignedManifest.validateUrl(original));
+        assertEquals(destination, SignedManifest.verify(envelope(legacy), keys.getPublic(), 4, 4).url);
+        android.put("url", original.replace("/0123456789012345678901234567890123456789/", "/main/"));
+        assertThrows(Exception.class, () -> SignedManifest.verify(envelope(legacy), keys.getPublic(), 4, 4));
     }
     @Test public void publicKeyRequires3072BitsAndStandardExponent() throws Exception {
         RSAPublicKey rsa = (RSAPublicKey) keys.getPublic();

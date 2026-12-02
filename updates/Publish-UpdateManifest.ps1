@@ -2,16 +2,16 @@
 param(
     [Parameter(Mandatory)][string]$PrivateKeyPath,
     [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{40}$')][string]$SourceCommit,
-    [string]$Version = '1.4.12',
-    [int]$VersionCode = 26,
+    [string]$Version = '1.4.13',
+    [int]$VersionCode = 27,
     [ValidateSet('stable', 'pilot')][string]$Channel = 'stable',
     [string]$AndroidVersion,
     [int]$AndroidVersionCode,
-    [string]$ReleaseNotes = 'Khoa/mo khoa may va anh/video quang cao rieng cho tung phong, luu tren D: khong can mo dong bang C:.'
+    [string]$ReleaseNotes = 'Windows client chuyen nguon cap nhat sang lehuunghi/pclan-manager.'
 )
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$base = "https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/$SourceCommit/"
+$base = "https://raw.githubusercontent.com/lehuunghi/pclan-manager/$SourceCommit/"
 function Artifact([string]$Path) {
     $full = Join-Path $repoRoot $Path
     if (-not (Test-Path -LiteralPath $full -PathType Leaf)) { throw "Missing release artifact: $Path" }

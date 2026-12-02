@@ -9,7 +9,7 @@ $parseErrors = $null
 $ast = [Management.Automation.Language.Parser]::ParseFile($productionPath, [ref]$tokens, [ref]$parseErrors)
 if ($parseErrors.Count) { throw 'Production updater did not parse.' }
 $body = @()
-foreach ($name in @('Test-RoomTN20DownloadUrl', 'Test-RoomTN20NewerVersion', 'Get-RoomTN20FileHash', 'Read-RoomTN20Manifest', 'Write-RoomTN20UpdateStatus', 'Invoke-RoomTN20Update')) {
+foreach ($name in @('Test-RoomTN20DownloadUrl', 'Resolve-RoomTN20SignedArtifactUrl', 'Test-RoomTN20NewerVersion', 'Get-RoomTN20FileHash', 'Read-RoomTN20Manifest', 'Write-RoomTN20UpdateStatus', 'Invoke-RoomTN20Update')) {
     $functions = @($ast.FindAll({ param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $name }, $true))
     if ($functions.Count -ne 1) { throw "Expected one updater function: $name" }
     $functionSource = $functions[0].Extent.Text
@@ -92,7 +92,7 @@ function Assert-True {
     if (-not $Condition) { throw "Assertion failed: $Message" }
 }
 function New-ScenarioEnvelope {
-    $prefix = 'https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/client/'
+    $prefix = 'https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/client/'
     $metadata = @{}
     foreach ($entry in @(@('agent', 'StandaloneAgent.ps1'), @('core', 'Install-Core.ps1'), @('updater', 'Update-Agent.ps1'))) {
         $sha = [Security.Cryptography.SHA256]::Create()
