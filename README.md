@@ -1,10 +1,12 @@
-# Room TN20 — Windows 1.4.12 / Android 1.5.9
+# Room TN20 — Windows 1.4.13 / Android 1.5.9
 
 [![Verify Room TN20](https://github.com/lehuunghi/pclan-manager/actions/workflows/verify.yml/badge.svg)](https://github.com/lehuunghi/pclan-manager/actions/workflows/verify.yml)
 
 **Thương hiệu TN20 · Công ty TNHH TN20 · [20.com.vn](https://20.com.vn)**
 
 Quản lý HP t540 Windows IoT từ Android trong LAN/VPN: chia nhiều phòng, mỗi phòng dùng chung **key 8 ký tự do bạn chọn**, theo dõi online/offline, bật/tắt/restart, đóng/mở đóng băng C: và khóa/mở sử dụng máy với quảng cáo ảnh/video MP4. App làm việc trực tiếp với từng máy, không cần API hoặc máy chủ trung tâm.
+
+**Windows 1.4.13** chuyển nguồn kiểm tra và tải bản cập nhật sang kho này. Cài đè một lần trên các máy đang dùng client cũ, với key phòng hiện tại. Sau khi cài, kiểm tra phiên bản client trong chi tiết máy trên Android.
 
 Bản 1.2.0 bổ sung dò trực tiếp qua **WireGuard/OpenVPN**, WOL qua máy trung gian cùng phòng và cơ chế cập nhật có chữ ký. Máy Windows tự kiểm tra/cài bản mới khi đủ điều kiện; APK tự kiểm tra và tải bản mới rồi đưa tới bước cài đặt của Android.
 
@@ -32,7 +34,7 @@ Mỗi phòng có danh sách máy riêng. Chạm một máy để xem tên, IP, M
 
 ## Ghost nhiều máy
 
-Cài client **1.4.0** trên máy mẫu, nhập key phòng, cấu hình VPN nếu cần và để màn hình quảng cáo ở trạng thái mở sử dụng trước khi tạo ảnh ghost. Khi chạy trên máy đích, client tự dùng UUID phần cứng (hoặc MAC card mạng vật lý khi UUID không hợp lệ), đọc tên/MAC hiện tại; app quét phòng sẽ nhận IP và phiên bản client/UWF đang chạy. Không dùng MachineGuid/SID hay GUID sao chép trong file cấu hình để phân biệt máy. Định danh được tính lúc khởi động nên vẫn ổn định khi C: đóng băng, không cần ghi lại C: hoặc nhập lại key trên từng máy cùng phòng.
+Cài client **1.4.13** trên máy mẫu, nhập key phòng, cấu hình VPN nếu cần và để màn hình quảng cáo ở trạng thái mở sử dụng trước khi tạo ảnh ghost. Khi chạy trên máy đích, client tự dùng UUID phần cứng (hoặc MAC card mạng vật lý khi UUID không hợp lệ), đọc tên/MAC hiện tại; app quét phòng sẽ nhận IP và phiên bản client/UWF đang chạy. Không dùng MachineGuid/SID hay GUID sao chép trong file cấu hình để phân biệt máy. Định danh được tính lúc khởi động nên vẫn ổn định khi C: đóng băng, không cần ghi lại C: hoặc nhập lại key trên từng máy cùng phòng.
 
 - Giữ key, phạm vi VPN và phần mềm đã có trong ảnh ghost; client không tự cài lại toàn bộ ứng dụng Windows. Việc tổng quát hóa Windows/driver vẫn thuộc quy trình tạo ghost của bạn.
 - Từ client 1.4.9, quảng cáo được lưu trong RoomTN20Data trên ổ Windows và có thể đi cùng ảnh ghost của ổ này. Nếu ảnh ghost chưa có nội dung, gửi quảng cáo một lần từ app.
@@ -41,13 +43,14 @@ Cài client **1.4.0** trên máy mẫu, nhập key phòng, cấu hình VPN nếu
 
 ## Tải về
 
-- **[Tải bộ cài client Windows 1.4.12 — một file EXE](https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/release/RoomTN20-ClientSetup-1.4.12.exe)** — nhập key phòng rồi chọn **Cài / Cài đè**; chứa sẵn phần khóa/quảng cáo và tự chuẩn bị UWF khi được hỗ trợ.
+- **[Tải bộ cài client Windows 1.4.13 — một file EXE](https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/release/RoomTN20-ClientSetup-1.4.13.exe)** — nhập key phòng rồi chọn **Cài / Cài đè**; chứa sẵn phần khóa/quảng cáo và tự chuẩn bị UWF khi được hỗ trợ.
 - **[Tải APK Room TN20 1.5.9](https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/release/RoomTN20-1.5.9.apk)** — Android 8.0 trở lên, cùng chữ ký để nâng cấp và giữ dữ liệu phòng.
-- [Tải toàn bộ mã nguồn và bộ cài Windows ZIP](https://github.com/lehuunghi/pclan-manager/archive/refs/heads/main.zip).
+- [Tải mã nguồn và các bộ cài trong một file ZIP](https://github.com/lehuunghi/pclan-manager/archive/refs/heads/main.zip).
+- [Bản phát hành Windows 1.4.13 trên GitHub](https://github.com/lehuunghi/pclan-manager/releases/tag/windows-v1.4.13).
 - [Xem script cài Windows online](https://github.com/lehuunghi/pclan-manager/blob/main/install-online.ps1).
 - [Xem kết quả kiểm thử trên GitHub](https://github.com/lehuunghi/pclan-manager/actions/workflows/verify.yml).
 
-> APK 1.5.9 và EXE 1.4.12 ở trên vẫn kiểm tra cập nhật ở kho cũ. Để chuyển client Windows sang kho này, dùng cách cài online bên dưới. Bản APK chuyển nguồn cần được phát hành với chứng thư ký hiện tại. [Quy trình phát hành](updates/README.md).
+> Windows 1.4.13 được phát hành để cài thủ công bằng EXE hoặc PowerShell online. Kênh tự cập nhật vẫn dùng manifest đã ký của 1.4.12 cho đến khi có manifest mới. APK 1.5.9 vẫn dùng nguồn cập nhật cũ và tiếp tục quản lý được client Windows 1.4.13. [Quy trình phát hành](updates/README.md).
 
 <a id="huong-dan-cai-dat"></a>
 
@@ -61,7 +64,7 @@ Tự chọn key gồm đúng **8 ký tự ASCII in được**, phân biệt hoa/
 
 ### Bước 2 — Cài một file EXE trên từng máy Windows
 
-1. [Tải `RoomTN20-ClientSetup-1.4.12.exe`](https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/release/RoomTN20-ClientSetup-1.4.12.exe), có thể chép cùng file này sang tất cả máy client. Để dùng quảng cáo, chuẩn bị ổ thư mục quảng cáo trên ổ Windows.
+1. [Tải `RoomTN20-ClientSetup-1.4.13.exe`](https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/release/RoomTN20-ClientSetup-1.4.13.exe), có thể chép cùng file này sang tất cả máy client. Để dùng quảng cáo, chuẩn bị ổ thư mục quảng cáo trên ổ Windows.
 2. Mở file với quyền Administrator, nhập key của phòng rồi bấm **Cài / Cài đè**. Không cần gỡ bản cũ; định danh theo phần cứng và mạng VPN đã lưu được giữ lại nếu không nhập cấu hình mới.
 3. Bộ cài kiểm tra client đã phản hồi đúng khóa/phiên bản, báo **Cài đặt thành công** rồi tự đóng sau 3 giây. Nếu UWF cần restart, thông báo sẽ ghi rõ; bạn tự khởi động lại khi sẵn sàng.
 
@@ -72,7 +75,7 @@ EXE tự cài/chuẩn bị UWF khi hệ điều hành hỗ trợ, không cần c
 **Windows IoT Enterprise/Enterprise/Education:** nếu chuẩn bị UWF bị lỗi thật, bộ cài giữ thông báo và không tự đóng như một lần cài hoàn tất. Mã lỗi DISM, phiên bản Windows và đường dẫn nhật ký được hiển thị để xử lý đúng nguyên nhân. Nhật ký chuẩn bị UWF nằm tại `C:\ProgramData\LanPowerStandalone\uwf-preparation.log`. Thiếu nguồn thành phần Windows hoặc chính sách Windows Update/WSUS có thể cần sửa nguồn cài tương ứng; bộ cài không báo UWF thành công khi kiểm tra thất bại.
 
 ```text
-EXE SHA-256: 087CA4A12D665C5173AB8D13232A84AA7777D66CC8573B312C8CD2E4D0D6309E
+EXE SHA-256: 08E57DBA766FF6CA142EFE53562DF3642E1E8312C7FD2B653B978B92F28A87B7
 ```
 
 Bản EXE hiện chưa ký Authenticode; Windows có thể hiển thị nhà xuất bản chưa xác định. Thương hiệu hiển thị trong ứng dụng là **Room TN20 — Công ty TNHH TN20**, website **20.com.vn**.
@@ -87,7 +90,7 @@ $ErrorActionPreference = 'Stop'
 $key = Read-Host 'Nhap key phong gom 8 ky tu, khong khoang trang'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $url = 'https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/install-online.ps1'
-$expected = '7D5C25EA92E4F9ACC8505CBEA1B4D334FA90F4E2746175D2E3D230A9E2DA97D3'
+$expected = '82619D2476BD26E493D17FEAAF998BD3D53B19F8872BCD20AA678A5A5697A889'
 $file = Join-Path $env:TEMP ('lanpower-install-' + [Guid]::NewGuid().ToString('N') + '.ps1')
 Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $file
 if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -cne $expected) { throw 'Installer checksum mismatch.' }
@@ -176,8 +179,7 @@ Client và APK hiển thị phiên bản đang dùng, phiên bản mới và tì
 - **Android:** tự kiểm tra và tải APK đã xác minh. Android thông thường vẫn có thể yêu cầu cấp quyền cài từ nguồn này và xác nhận cài đặt; app dùng bước cài đặt chính thức, không vượt quyền hệ thống. [Quy tắc xác nhận của Android](https://developer.android.com/reference/android/content/pm/PackageInstaller.SessionParams#setRequireUserAction(int)).
 - Trên APK, mở menu **⋮** ở góc trên bên phải rồi chọn **Kiểm tra cập nhật**, **Cài bản mới** hoặc **Trạng thái cập nhật**. Mục cài đặt tiếp tục dùng xác nhận của Android khi hệ thống yêu cầu.
 - Kiểm tra đúng package/chứng thư APK, từ chối chữ ký sai, checksum sai, URL ngoài nguồn cho phép và phiên bản thấp hơn. Có Internet mới kiểm tra được bản phát hành trên GitHub; chức năng quản lý LAN/VPN vẫn dùng dữ liệu cục bộ khi không có Internet.
-- Bản 1.1.x chưa có bộ tự cập nhật: cần cài APK 1.2.3 và client Windows 1.2.4 một lần để bắt đầu nhận các bản mới tiếp theo.
-- Client Windows 1.2.0 thử nghiệm cần chạy lại EXE 1.2.4 để sửa lỗi thay thế tệp; từ client 1.2.1 trở lên có thể nhận cập nhật tự động khi C không đang được bảo vệ.
+- Máy Windows đang dùng bộ cập nhật trỏ về kho cũ cần cài đè 1.4.13 một lần bằng EXE hoặc PowerShell online để chuyển nguồn.
 
 Khóa ký riêng của nhà phát hành không nằm trong repository hoặc bộ cài. Nếu phát hành phiên bản mới, sử dụng `updates/Publish-UpdateManifest.ps1` với khóa riêng được bảo vệ; không đặt khóa riêng lên GitHub hoặc trong tệp ZIP mã nguồn.
 
@@ -202,7 +204,7 @@ Trong Windows bật `Wake on Magic Packet` của card Ethernet nếu driver có 
 
 ## 3. Cài agent trên mỗi máy
 
-Ưu tiên dùng [một file EXE ở Bước 2](#huong-dan-cai-dat). Nếu cần cài từ mã nguồn, tải [ZIP mã nguồn](https://github.com/lehuunghi/pclan-manager/archive/refs/heads/main.zip), giải nén toàn bộ rồi mở PowerShell Administrator trong thư mục `client`. Giữ nguyên thư mục `client` và `release` của ZIP để có đủ script và hai thành phần `RoomTN20.Runtime-1.4.4.dll`, `RoomTN20.Player-1.4.4.exe`. Nếu thiếu hai tệp này, core chỉ tải bản đúng SHA-256 đã ghim từ GitHub, cần Internet:
+Ưu tiên dùng [một file EXE ở Bước 2](#huong-dan-cai-dat). Nếu cần cài từ mã nguồn, tải [ZIP mã nguồn](https://github.com/lehuunghi/pclan-manager/archive/refs/heads/main.zip), giải nén toàn bộ rồi mở PowerShell Administrator trong thư mục `client`. Giữ nguyên thư mục `client` và `release` của ZIP để có đủ script, `RoomTN20.Runtime-1.4.12.dll` và `RoomTN20.Player-1.4.12.exe`. Nếu thiếu hai tệp này, core chỉ tải bản đúng SHA-256 đã ghim từ GitHub, cần Internet:
 
 ```powershell
 $key = Read-Host 'Nhap key phong gom 8 ky tu, khong khoang trang'

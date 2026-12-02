@@ -8,7 +8,7 @@ Manifest chỉ trỏ tới các tệp đã có trong một commit GitHub bất b
 
 Bản build từ mã nguồn này lấy manifest và tệp cập nhật từ [lehuunghi/pclan-manager](https://github.com/lehuunghi/pclan-manager). Với manifest đã ký trước khi chuyển repo, client xác minh chữ ký trước, sau đó lấy tệp từ cùng SHA commit và đường dẫn trong repo mới. SHA-256 của tệp vẫn phải khớp với manifest.
 
-APK và EXE đã phát hành vẫn chứa URL cũ. Để chuyển các máy đang dùng các bản đó, phát hành APK và EXE mới với versionCode tăng. APK cần dùng chứng thư Android đã triển khai và manifest mới cần dùng khóa ký cập nhật hiện có. Cài bản chuyển nguồn lên các thiết bị đang trỏ về kho cũ. Trên Windows cũng có thể cài đè bằng script cài online của kho mới.
+Windows client 1.4.13 (versionCode 27) dùng nguồn mới. Máy đang dùng bản cũ cần cài đè một lần bằng EXE 1.4.13 hoặc script cài online. Manifest stable hiện vẫn công bố Windows 1.4.12 cho đến khi nhà phát hành ký manifest mới bằng khóa cập nhật hiện có. APK 1.5.9 vẫn dùng nguồn cũ. Bản Android chuyển nguồn cần tăng versionCode và dùng chứng thư Android đã triển khai.
 
 ## Quy trình phát hành
 
@@ -20,8 +20,8 @@ APK và EXE đã phát hành vẫn chứa URL cũ. Để chuyển các máy đan
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\updates\Publish-UpdateManifest.ps1 `
     -PrivateKeyPath 'DUONG-DAN-NGOAI-REPOSITORY\roomtn20-update-private.xml' `
-    -SourceCommit 'SHA-COMMIT-40-KY-TU' -Version '1.2.4' -VersionCode 9 `
-    -AndroidVersion '1.2.3' -AndroidVersionCode 8
+    -SourceCommit 'SHA-COMMIT-40-KY-TU' -Version '1.4.13' -VersionCode 27 `
+    -AndroidVersion '1.5.9' -AndroidVersionCode 30
 ```
 
 5. Kiểm tra `stable.json` bằng khóa công khai, commit riêng manifest và push. Bản cập nhật tự động chỉ được quảng bá ở bước này.

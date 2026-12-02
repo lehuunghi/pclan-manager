@@ -13,9 +13,9 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $AgentUrl = 'https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/client/StandaloneAgent.ps1'
-$AgentSha256 = '4DD01EF31F3B44451FEBC55161FAF92B88E5B5373372390E1B39ED332DD5D578'
+$AgentSha256 = 'ED51D86984B95BC089A83A705602652C7BC02D9229E55B6850CCE2A27CC4166C'
 $CoreUrl = 'https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/client/Install-Core.ps1'
-$CoreSha256 = '8651679A8ADDCBF9EA5375788B09BC57DC5BDB367924F2C734B9921FC111B317'
+$CoreSha256 = '797C263AC5A55B5AAE453ED3122527C11310E3DB260733D5C6146E16C7C92C93'
 $UpdaterUrl = 'https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/client/Update-Agent.ps1'
 $UpdaterSha256 = '9A82B5CD0AC4CC7F3CE3CD80B50CCD4999AC36CEB274101CB83ED44803485745'
 $PublicKeyUrl = 'https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/client/Update-PublicKey.xml'
