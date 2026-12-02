@@ -44,7 +44,7 @@ test('published stable update manifest is signed and pins exact release files in
   assert.equal(manifest.channel, 'stable');
   assert.equal(manifest.android.packageName, 'com.lanpower.standalone');
   function immutablePath(artifact) {
-    const match = artifact.url.match(/^https:\/\/raw\.githubusercontent\.com\/namnamthainguyen-ops\/apklan\/([a-f0-9]{40})\/(client|release)\/([A-Za-z0-9_.-]+)$/);
+    const match = artifact.url.match(/^https:\/\/raw\.githubusercontent\.com\/(?:lehuunghi\/pclan-manager|namnamthainguyen-ops\/apklan)\/([a-f0-9]{40})\/(client|release)\/([A-Za-z0-9_.-]+)$/);
     assert.ok(match, 'Release files must use immutable repository commit URLs');
     return { commit: match[1], file: `${match[2]}/${match[3]}` };
   }

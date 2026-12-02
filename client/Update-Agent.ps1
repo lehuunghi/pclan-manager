@@ -13,7 +13,15 @@ function Test-RoomTN20DownloadUrl {
     if (-not [Uri]::TryCreate($Url, [UriKind]::Absolute, [ref]$uri)) { return $false }
     return $uri.Scheme -ceq 'https' -and $uri.DnsSafeHost -ieq 'raw.githubusercontent.com' -and
         $uri.IsDefaultPort -and -not $uri.UserInfo -and -not $uri.Query -and -not $uri.Fragment -and
-        $uri.AbsolutePath -cmatch '\A/namnamthainguyen-ops/apklan/(?:[0-9a-f]{40}|main)/(?:client|release)/[A-Za-z0-9_.-]+\z'
+        $uri.AbsolutePath -cmatch '\A/lehuunghi/pclan-manager/(?:[0-9a-f]{40}|main)/(?:client|release)/[A-Za-z0-9_.-]+\z'
+}
+
+function Resolve-RoomTN20SignedArtifactUrl {
+    param([string]$Url)
+    # The existing signed release uses immutable paths from the original repository.
+    $legacy = [regex]::Match($Url, '\Ahttps://raw\.githubusercontent\.com/namnamthainguyen-ops/apklan/([0-9a-f]{40}/(?:client|release)/[A-Za-z0-9_.-]+)\z')
+    if ($legacy.Success) { return 'https://raw.githubusercontent.com/lehuunghi/pclan-manager/' + $legacy.Groups[1].Value }
+    return $Url
 }
 
 function Test-RoomTN20NewerVersion {
@@ -53,13 +61,18 @@ function Read-RoomTN20Manifest {
     if ([string]$payload.windows.version -cnotmatch '\A\d+\.\d+\.\d+\z' -or [int]$payload.windows.versionCode -lt 1) { throw 'UPDATE_VERSION_INVALID' }
     foreach ($name in @('agent', 'core', 'updater')) {
         $file = $payload.windows.$name
+        $file.url = Resolve-RoomTN20SignedArtifactUrl ([string]$file.url)
         if (-not (Test-RoomTN20DownloadUrl ([string]$file.url)) -or [string]$file.sha256 -cnotmatch '\A[0-9A-Fa-f]{64}\z') { throw "UPDATE_FILE_INVALID: $name" }
     }
     if ([int]$payload.windows.versionCode -ge 10) {
         foreach ($name in @('runtime', 'player')) {
             $file = $payload.windows.$name
+            $file.url = Resolve-RoomTN20SignedArtifactUrl ([string]$file.url)
             if (-not (Test-RoomTN20DownloadUrl ([string]$file.url)) -or [string]$file.sha256 -cnotmatch '\A[0-9A-Fa-f]{64}\z') { throw "UPDATE_FILE_INVALID: $name" }
         }
+    }
+    if ($payload.windows.PSObject.Properties['setup']) {
+        $payload.windows.setup.url = Resolve-RoomTN20SignedArtifactUrl ([string]$payload.windows.setup.url)
     }
     return $payload
 }
@@ -123,7 +136,7 @@ function Read-RoomTN20BoundedUtf8 {
 
 function Get-RoomTN20ManifestJson {
     param([ValidateSet('stable', 'pilot')][string]$Channel = 'stable')
-    $request = [Net.HttpWebRequest]::Create("https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/updates/$Channel.json")
+    $request = [Net.HttpWebRequest]::Create("https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/updates/$Channel.json")
     $request.AllowAutoRedirect = $false
     $request.Timeout = 30000
     $request.ReadWriteTimeout = 30000

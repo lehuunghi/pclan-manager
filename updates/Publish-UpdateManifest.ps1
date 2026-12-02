@@ -11,7 +11,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$base = "https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/$SourceCommit/"
+$base = "https://raw.githubusercontent.com/lehuunghi/pclan-manager/$SourceCommit/"
 function Artifact([string]$Path) {
     $full = Join-Path $repoRoot $Path
     if (-not (Test-Path -LiteralPath $full -PathType Leaf)) { throw "Missing release artifact: $Path" }

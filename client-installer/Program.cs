@@ -220,7 +220,7 @@ namespace LanPower.ClientSetup
         internal static SetupUpdate CheckSetupUpdate()
         {
             VerifyPayload(false);
-            string envelope = Encoding.UTF8.GetString(DownloadBytes("https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/updates/stable.json", 262144));
+            string envelope = Encoding.UTF8.GetString(DownloadBytes("https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/updates/stable.json", 262144));
             using (Runspace runspace = OpenCore())
             {
                 Token[] tokens;
@@ -232,9 +232,9 @@ namespace LanPower.ClientSetup
                 foreach (Ast node in ast.FindAll(delegate(Ast candidate)
                 {
                     FunctionDefinitionAst function = candidate as FunctionDefinitionAst;
-                    return function != null && (function.Name == "Read-RoomTN20Manifest" || function.Name == "Test-RoomTN20DownloadUrl");
+                    return function != null && (function.Name == "Read-RoomTN20Manifest" || function.Name == "Test-RoomTN20DownloadUrl" || function.Name == "Resolve-RoomTN20SignedArtifactUrl");
                 }, true)) { functions.AppendLine(node.Extent.Text); count++; }
-                if (count != 2) throw new InvalidOperationException("Embedded update verifier functions are missing.");
+                if (count != 3) throw new InvalidOperationException("Embedded update verifier functions are missing.");
                 using (PowerShell powershell = PowerShell.Create())
                 {
                     powershell.Runspace = runspace;

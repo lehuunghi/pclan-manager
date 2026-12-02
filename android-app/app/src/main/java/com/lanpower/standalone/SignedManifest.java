@@ -15,8 +15,10 @@ import java.util.Base64;
 final class SignedManifest {
     static final String PACKAGE = "com.lanpower.standalone";
     static final String SIGNER = "253e62e567d191b4481aaae2cd087610e1ca730b76e5cf19ec4e97165fa22b5a";
-    static final String MANIFEST_URL = "https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/updates/stable.json";
-    private static final String URL_PREFIX = "/namnamthainguyen-ops/apklan/";
+    private static final String RAW_ORIGIN = "https://raw.githubusercontent.com";
+    private static final String URL_PREFIX = "/lehuunghi/pclan-manager/";
+    static final String MANIFEST_URL = RAW_ORIGIN + URL_PREFIX + "main/updates/stable.json";
+    private static final String LEGACY_ARTIFACT_PREFIX = RAW_ORIGIN + "/namnamthainguyen-ops/apklan/";
     final String version;
     final int versionCode;
     final String url;
@@ -31,7 +33,7 @@ final class SignedManifest {
         long code = ((Number) rawCode).longValue();
         if (code < 1 || code > Integer.MAX_VALUE) throw new SecurityException("Version code ngoài phạm vi");
         versionCode = (int) code;
-        url = string(android, "url");
+        url = resolveSignedArtifactUrl(string(android, "url"));
         validateUrl(url);
         sha256 = string(android, "sha256").toLowerCase(java.util.Locale.ROOT);
         signerSha256 = string(android, "signerSha256").toLowerCase(java.util.Locale.ROOT);
@@ -63,6 +65,16 @@ final class SignedManifest {
         BigInteger exponent = new BigInteger(1, Base64.getDecoder().decode(exponentBase64));
         if (modulus.bitLength() < 3072 || exponent.compareTo(BigInteger.valueOf(65537)) != 0) throw new SecurityException("Khóa cập nhật không hợp lệ");
         return KeyFactory.getInstance("RSA").generatePublic(new RSAPublicKeySpec(modulus, exponent));
+    }
+
+    private static String resolveSignedArtifactUrl(String value) {
+        if (value.startsWith(LEGACY_ARTIFACT_PREFIX)) {
+            String artifact = value.substring(LEGACY_ARTIFACT_PREFIX.length());
+            if (artifact.matches("[a-f0-9]{40}/release/[A-Za-z0-9_.-]+")) {
+                return RAW_ORIGIN + URL_PREFIX + artifact;
+            }
+        }
+        return value;
     }
 
     static void validateUrl(String value) throws Exception {

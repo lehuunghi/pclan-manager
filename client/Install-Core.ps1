@@ -462,7 +462,7 @@ function Resolve-LanPowerRuntimePayload {
         else {
             $Source = $extractedFile
             [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-            $request = [Net.HttpWebRequest]::Create('https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/release/' + $fileName)
+            $request = [Net.HttpWebRequest]::Create('https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/release/' + $fileName)
             $request.AllowAutoRedirect = $false
             $request.Timeout = 60000
             $request.ReadWriteTimeout = 60000

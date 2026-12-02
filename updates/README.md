@@ -4,6 +4,12 @@
 
 Manifest chỉ trỏ tới các tệp đã có trong một commit GitHub bất biến và kèm SHA-256 của từng tệp. Client kiểm tra chữ ký trước khi tin URL hoặc phiên bản; APK còn kiểm tra package, versionCode và chứng thư ký của APK. Các bản cũ hơn bị từ chối.
 
+## Chuyển nguồn cập nhật sang pclan-manager
+
+Bản build từ mã nguồn này lấy manifest và tệp cập nhật từ [lehuunghi/pclan-manager](https://github.com/lehuunghi/pclan-manager). Với manifest đã ký trước khi chuyển repo, client xác minh chữ ký trước, sau đó lấy tệp từ cùng SHA commit và đường dẫn trong repo mới. SHA-256 của tệp vẫn phải khớp với manifest.
+
+APK và EXE đã phát hành vẫn chứa URL cũ. Để chuyển các máy đang dùng các bản đó, phát hành APK và EXE mới với versionCode tăng. APK cần dùng chứng thư Android đã triển khai và manifest mới cần dùng khóa ký cập nhật hiện có. Cài bản chuyển nguồn lên các thiết bị đang trỏ về kho cũ. Trên Windows cũng có thể cài đè bằng script cài online của kho mới.
+
 ## Quy trình phát hành
 
 1. Tăng version và versionCode của client/Android, cập nhật bài kiểm thử.

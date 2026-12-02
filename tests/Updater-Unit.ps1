@@ -6,7 +6,7 @@ $tokens = $null
 $parseErrors = $null
 $ast = [Management.Automation.Language.Parser]::ParseFile($sourcePath, [ref]$tokens, [ref]$parseErrors)
 if ($parseErrors.Count) { throw 'Production updater does not parse.' }
-foreach ($name in @('Test-RoomTN20DownloadUrl', 'Test-RoomTN20NewerVersion', 'Read-RoomTN20Manifest', 'Read-RoomTN20BoundedUtf8')) {
+foreach ($name in @('Test-RoomTN20DownloadUrl', 'Resolve-RoomTN20SignedArtifactUrl', 'Test-RoomTN20NewerVersion', 'Read-RoomTN20Manifest', 'Read-RoomTN20BoundedUtf8')) {
     $functions = @($ast.FindAll({ param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $name }, $true))
     if ($functions.Count -ne 1) { throw "Expected one updater function $name." }
     . ([scriptblock]::Create($functions[0].Extent.Text))
@@ -22,7 +22,7 @@ function Assert-Rejected {
     Assert-True $failed $Message
 }
 function New-TestPayload {
-    $prefix = 'https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/'
+    $prefix = 'https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/'
     $hash = ('A' * 64)
     return [ordered]@{ schemaVersion = 1; channel = 'stable'; publishedUtc = [DateTime]::UtcNow.ToString('o');
         android = @{ version = '1.2.1'; versionCode = 6; url = ($prefix + 'release/RoomTN20-1.2.1.apk'); sha256 = $hash;
@@ -40,6 +40,13 @@ function New-TestEnvelope {
     $signature = $Signer.SignData($bytes, [Security.Cryptography.CryptoConfig]::MapNameToOID('SHA256'))
     return [ordered]@{ algorithm = 'RS256'; payload = [Convert]::ToBase64String($bytes); signature = [Convert]::ToBase64String($signature) } | ConvertTo-Json -Compress
 }
+
+$publishedManifest = Read-RoomTN20Manifest (Get-Content -LiteralPath (Join-Path $repoRoot 'updates/stable.json') -Raw) (Get-Content -LiteralPath (Join-Path $repoRoot 'updates/public-key.xml') -Raw)
+foreach ($name in @('agent', 'core', 'updater', 'runtime', 'player', 'setup')) {
+    Assert-True (Test-RoomTN20DownloadUrl $publishedManifest.windows.$name.url) "Published $name URL must resolve to pclan-manager."
+}
+$legacyBranchUrl = 'https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/client/Update-Agent.ps1'
+Assert-True (-not (Test-RoomTN20DownloadUrl (Resolve-RoomTN20SignedArtifactUrl $legacyBranchUrl))) 'Mutable legacy URLs must be rejected.'
 
 $maximumManifestBytes = [IO.MemoryStream]::new([Text.Encoding]::UTF8.GetBytes(('A' * 262144)))
 $oversizedManifestBytes = [IO.MemoryStream]::new((New-Object byte[] 1048576))
@@ -75,8 +82,8 @@ try {
     $mediaPayload.windows.version = '1.3.0'
     $mediaPayload.windows.versionCode = 10
     Assert-Rejected { Read-RoomTN20Manifest (New-TestEnvelope $mediaPayload $key) $public } 'Version 10 requires signed runtime and player metadata.'
-    $mediaPayload.windows.runtime = @{ url = 'https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/release/RoomTN20.Runtime-1.3.0.dll'; sha256 = ('C' * 64) }
-    $mediaPayload.windows.player = @{ url = 'https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/release/RoomTN20.Player-1.3.0.exe'; sha256 = ('D' * 64) }
+    $mediaPayload.windows.runtime = @{ url = 'https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/release/RoomTN20.Runtime-1.3.0.dll'; sha256 = ('C' * 64) }
+    $mediaPayload.windows.player = @{ url = 'https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/release/RoomTN20.Player-1.3.0.exe'; sha256 = ('D' * 64) }
     Assert-True ((Read-RoomTN20Manifest (New-TestEnvelope $mediaPayload $key) $public).windows.versionCode -eq 10) 'Version 10 accepts valid signed runtime and player metadata.'
     foreach ($field in @('runtime', 'player')) {
         $previousUrl = $mediaPayload.windows[$field].url
@@ -112,17 +119,17 @@ try {
         Assert-Rejected { Read-RoomTN20Manifest (New-TestEnvelope $badPayload $key) $public } "Signed but invalid $badField must fail."
     }
     Assert-Rejected { Read-RoomTN20Manifest ('X' * 262145) $public } 'Oversized envelope must fail.'
-    $validUrl = 'https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/client/Update-Agent.ps1'
+    $validUrl = 'https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/client/Update-Agent.ps1'
     Assert-True (Test-RoomTN20DownloadUrl $validUrl) 'Expected HTTPS release source must be allowed.'
-    Assert-True (Test-RoomTN20DownloadUrl ('https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/' + ('a' * 40) + '/release/RoomTN20-1.2.0.apk')) 'Commit-pinned HTTPS release source must be allowed.'
-    foreach ($url in @('http://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/client/Update-Agent.ps1',
+    Assert-True (Test-RoomTN20DownloadUrl ('https://raw.githubusercontent.com/lehuunghi/pclan-manager/' + ('a' * 40) + '/release/RoomTN20-1.2.0.apk')) 'Commit-pinned HTTPS release source must be allowed.'
+    foreach ($url in @('http://raw.githubusercontent.com/lehuunghi/pclan-manager/main/client/Update-Agent.ps1',
         'https://raw.githubusercontent.com/other/repo/main/client/Update-Agent.ps1',
-        'https://raw.githubusercontent.com.evil.example/namnamthainguyen-ops/apklan/main/client/Update-Agent.ps1',
-        'https://user@raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/client/Update-Agent.ps1',
+        'https://raw.githubusercontent.com.evil.example/lehuunghi/pclan-manager/main/client/Update-Agent.ps1',
+        'https://user@raw.githubusercontent.com/lehuunghi/pclan-manager/main/client/Update-Agent.ps1',
         ($validUrl + '?download=1'), ($validUrl + '#fragment'),
-        'https://raw.githubusercontent.com:444/namnamthainguyen-ops/apklan/main/client/Update-Agent.ps1',
+        'https://raw.githubusercontent.com:444/lehuunghi/pclan-manager/main/client/Update-Agent.ps1',
         'file:///C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe',
-        'https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/updates/not-payload.ps1')) {
+        'https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/updates/not-payload.ps1')) {
         Assert-True (-not (Test-RoomTN20DownloadUrl $url)) "Untrusted source must be rejected: $url"
     }
     Assert-True (Test-RoomTN20NewerVersion 5 6) 'A higher version code is an update.'

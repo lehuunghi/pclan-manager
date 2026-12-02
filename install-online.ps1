@@ -12,17 +12,17 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-$AgentUrl = 'https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/client/StandaloneAgent.ps1'
+$AgentUrl = 'https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/client/StandaloneAgent.ps1'
 $AgentSha256 = '4DD01EF31F3B44451FEBC55161FAF92B88E5B5373372390E1B39ED332DD5D578'
-$CoreUrl = 'https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/client/Install-Core.ps1'
-$CoreSha256 = '3887396F056FA782E1D6F8D2258F413FDE91527385869B128F25067D146D9E54'
-$UpdaterUrl = 'https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/client/Update-Agent.ps1'
-$UpdaterSha256 = 'EE75D51DD59C82F59F63C26E4BD1D1AFFAA7831CB125E5C4EF78CF1942842A10'
-$PublicKeyUrl = 'https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/client/Update-PublicKey.xml'
+$CoreUrl = 'https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/client/Install-Core.ps1'
+$CoreSha256 = '8651679A8ADDCBF9EA5375788B09BC57DC5BDB367924F2C734B9921FC111B317'
+$UpdaterUrl = 'https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/client/Update-Agent.ps1'
+$UpdaterSha256 = '9A82B5CD0AC4CC7F3CE3CD80B50CCD4999AC36CEB274101CB83ED44803485745'
+$PublicKeyUrl = 'https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/client/Update-PublicKey.xml'
 $PublicKeySha256 = '050AB33ED6D45DDEF846DDE7D5882E2B1F698154C8306860DC70531A23EE0333'
-$RuntimeUrl = 'https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/release/RoomTN20.Runtime-1.4.12.dll'
+$RuntimeUrl = 'https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/release/RoomTN20.Runtime-1.4.12.dll'
 $RuntimeSha256 = 'B804782F274B0A195848AE1E098826D7FC13FA1BBBB41CA45F2B2269A96A6142'
-$PlayerUrl = 'https://raw.githubusercontent.com/namnamthainguyen-ops/apklan/main/release/RoomTN20.Player-1.4.12.exe'
+$PlayerUrl = 'https://raw.githubusercontent.com/lehuunghi/pclan-manager/main/release/RoomTN20.Player-1.4.12.exe'
 $PlayerSha256 = '77017FFDFA3E113841C13AD84C4835F3154B2AF8776E0E4F1365797A747F9598'
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
 $principal = [Security.Principal.WindowsPrincipal]::new($identity)
